@@ -1,0 +1,15 @@
+```json
+{
+  "_comment": "Configure these 8 key-value pairs under Apps Script > Project Settings > Script Properties. Never commit real tenant IDs or personal emails.",
+  "FORM_WB_ID": "1DemoWhistleblowingFormIdPlaceholder00000001",
+  "FORM_MED_ID": "1DemoMediationBookingFormIdPlaceholder000002",
+  "SHEET_SECRETARIAT_ID": "1DemoSecretariatCasesSheetIdPlaceholder00001",
+  "SHEET_SUPERVISORY_ID": "1DemoSupervisoryVaultSheetIdPlaceholder00002",
+  "SHEET_MEDIATION_ID": "1DemoMediationCasesSheetIdPlaceholder0000003",
+  "EMAIL_SECRETARIAT": "secretariat@orgdemo.local",
+  "EMAIL_SUPERVISORY_CHAIR": "supervisory.chair@orgdemo.local",
+  "EMAIL_LEGAL_ADVISOR": "legal.advisor@orgdemo.local"
+}
+
+```
+
