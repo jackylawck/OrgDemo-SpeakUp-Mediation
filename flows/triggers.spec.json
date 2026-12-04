@@ -1,0 +1,39 @@
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "specVersion": "2.2.0",
+  "engine": "Google Apps Script (V8)",
+  "timezone": "Asia/Hong_Kong",
+  "installerFunction": "installGovernanceTriggers",
+  "precisionCleanupPolicy": "Deletes only triggers matching exact handlerFunction + eventType + managedFormIds before recreation.",
+  "triggers": [
+    {
+      "id": "TRG-01-WB-INTAKE",
+      "handlerFunction": "onGovernanceFormSubmit",
+      "eventType": "ON_FORM_SUBMIT",
+      "sourceType": "GOOGLE_FORM",
+      "sourcePropertyKey": "FORM_WB_ID",
+      "concurrencyControl": "LockService.getScriptLock().tryLock(15000)",
+      "idempotency": "64-bit SHA-256 CaseID + CacheService (21600s) + Column-A TextFinder",
+      "description": "Ingests anonymous whistleblowing submissions (Demo-Form-01) and evaluates Fail-Closed COI gate."
+    },
+    {
+      "id": "TRG-02-MED-INTAKE",
+      "handlerFunction": "onGovernanceFormSubmit",
+      "eventType": "ON_FORM_SUBMIT",
+      "sourceType": "GOOGLE_FORM",
+      "sourcePropertyKey": "FORM_MED_ID",
+      "concurrencyControl": "LockService.getScriptLock().tryLock(15000)",
+      "idempotency": "64-bit SHA-256 CaseID + CacheService (21600s) + Column-A TextFinder",
+      "description": "Ingests Cap. 620 mediation requests (Demo-Form-02) with cross-track COI escalation."
+    },
+    {
+      "id": "TRG-03-DAILY-HEALTH",
+      "handlerFunction": "runGovernanceHealthCheck",
+      "eventType": "CLOCK",
+      "schedule": "everyDays(1) atHour(9)",
+      "concurrencyControl": "Lock-free with 15-minute stale-pending threshold + Column-A CaseID row-shift guard",
+      "description": "Performs isolated per-vault retry dispatch, stale EMAIL_PENDING recovery, 5-day SLA aging check, file-level Drive PRIVATE audit, and meta-delivery failure tracking."
+    }
+  ]
+}
