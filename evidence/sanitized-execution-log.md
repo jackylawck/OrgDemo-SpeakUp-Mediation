@@ -57,7 +57,3 @@ During initial sandbox setup, an intentionally mismatched spreadsheet ID trigger
 * **Observed Behavior:** Engine logged only error code (`Illegal spreadsheet id or key`), alerted Supervisory Chair via `ROUTING_EXCEPTION`, and aborted without silent partial writes.
 * **Post-Fix Behavior:** After correcting `ScriptProperties` and refreshing cache via `installGovernanceTriggers`, both Track A branches (`WB-SEC-` and `WB-SUP-`) executed cleanly.
 
-
-
-
-這樣一來，`OrgDemo-SpeakUp-Mediation`、`OrgDemo-CouncilCOI` 與 `OrgDemo-PeerAppraisal-Mediation` 三個儲存庫在檔案命名、SEO/PWA 配置、脫殼證據鏈與克制合規聲明上就會完全統一。需要我順手把 `README.md` 合併成跟截圖一樣的**單一中英雙語首頁版**嗎？
