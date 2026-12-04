@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const simRunBtn = $("simRunBtn");
   const langBtn = $("langBtn");
 
+  const presetNormalBtn = $("presetNormalBtn");
+  const presetCoiBtn = $("presetCoiBtn");
+  const presetMedBtn = $("presetMedBtn");
+
   const tabReporter = $("tabReporter");
   const tabSec = $("tabSec");
   const tabSup = $("tabSup");
@@ -173,12 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const tdPrev = document.createElement("td");
       tdPrev.className = "hash-mono";
       tdPrev.title = row.prevHash;
-      tdPrev.textContent = row.prevHash === "GENESIS_BLOCK" ? "GENESIS_BLOCK" : `${row.prevHash.slice(0, 14)}...`;
+      tdPrev.textContent = row.prevHash === "GENESIS_BLOCK" ? "GENESIS" : `${row.prevHash.slice(0, 12)}...`;
 
       const tdHash = document.createElement("td");
       tdHash.className = "hash-mono";
       tdHash.title = row.rowHash;
-      tdHash.textContent = `${row.rowHash.slice(0, 20)}...`;
+      tdHash.textContent = `${row.rowHash.slice(0, 18)}...`;
 
       tr.append(tdId, tdTrack, tdVault, tdStatus, tdPrev, tdHash);
       fragment.appendChild(tr);
@@ -220,6 +224,26 @@ document.addEventListener("DOMContentLoaded", () => {
     tamperRowBtn.textContent = isTampered ? dict.btnRestore : dict.btnTamper;
   }
 
+  function syncBuiltInSummaryLanguage(otherLang, newDict) {
+    const prevDict = I18N[otherLang];
+    const presetKeys = ["normal", "coi", "med"];
+    for (let i = 0; i < presetKeys.length; i += 1) {
+      const k = presetKeys[i];
+      if (simSummary.value === prevDict.presetSummaries[k]) {
+        simSummary.value = newDict.presetSummaries[k];
+      }
+      if (lastOutcome.summary === prevDict.presetSummaries[k]) {
+        lastOutcome.summary = newDict.presetSummaries[k];
+      }
+    }
+    if (simSummary.value === prevDict.defaultRemark) {
+      simSummary.value = newDict.defaultRemark;
+    }
+    if (lastOutcome.summary === prevDict.defaultRemark) {
+      lastOutcome.summary = newDict.defaultRemark;
+    }
+  }
+
   function applyStaticI18n() {
     const dict = t();
     document.documentElement.lang = currentLang;
@@ -244,13 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const otherLang = currentLang === "en" ? "zh-HK" : "en";
-    if (simSummary.value === I18N[otherLang].defaultRemark) {
-      simSummary.value = dict.defaultRemark;
-      if (lastOutcome.summary === I18N[otherLang].defaultRemark) {
-        lastOutcome.summary = dict.defaultRemark;
-      }
-    }
-
+    syncBuiltInSummaryLanguage(otherLang, dict);
     updateTamperButtonLabel();
   }
 
@@ -260,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mp = dict.metaPrefix;
     const catText = dict.categories[lastOutcome.catKey] || lastOutcome.catKey;
     const vaultName = dict.vaultLabels[lastOutcome.vaultKey] || lastOutcome.vaultKey;
-    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].rowHash.slice(0, 18) : "GENESIS_BLOCK";
+    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].rowHash.slice(0, 16) : "GENESIS";
 
     if (currentRole === "REPORTER") {
       notifyPreview.className = lastOutcome.track === "MED" ? "adaptive-card-preview med-alert" : "adaptive-card-preview";
@@ -275,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
         notifyPreview.className = "adaptive-card-preview coi-alert";
         cardTitle.textContent = n.secBlockedTitle;
         cardDesc.textContent = n.secBlockedDesc;
-        cardMeta.textContent = `${mp.vault}: 02_Supervisory_Board_Vault (Blocked) · ISO 37002 COI Control`;
+        cardMeta.textContent = `${mp.vault}: ${dict.vaultLabels.SUP} (Blocked)`;
       } else {
         notifyPreview.className = lastOutcome.track === "MED" ? "adaptive-card-preview med-alert" : "adaptive-card-preview";
         cardTitle.textContent = n.secNormalTitle(lastOutcome.caseId, lastOutcome.track === "MED");
@@ -290,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
         notifyPreview.className = "adaptive-card-preview coi-alert";
         cardTitle.textContent = n.supCoiTitle(lastOutcome.caseId, lastOutcome.isFailClosed);
         cardDesc.textContent = n.supCoiDesc(catText, lastOutcome.summary);
-        cardMeta.textContent = `${mp.vault}: Supervisory_Board_Only · ${mp.recipient}: supervisory.chair@orgdemo.local (CC: legal.advisor@orgdemo.local)`;
+        cardMeta.textContent = `${mp.vault}: ${dict.vaultLabels.SUP} · ${mp.recipient}: oversight@orgdemo.local (CC: legal@orgdemo.local)`;
       } else {
         notifyPreview.className = "adaptive-card-preview";
         cardTitle.textContent = n.supAuditTitle(lastOutcome.caseId);
@@ -305,12 +323,12 @@ document.addEventListener("DOMContentLoaded", () => {
       notifyPreview.className = "adaptive-card-preview coi-alert";
       cardTitle.textContent = n.supCoiTitle(lastOutcome.caseId, lastOutcome.isFailClosed);
       cardDesc.textContent = n.supCoiDesc(catText, lastOutcome.summary);
-      cardMeta.textContent = `${mp.vault}: Supervisory_Board_Only · ${mp.recipient}: legal.advisor@orgdemo.local · ${mp.hash}: ${headHash}...`;
+      cardMeta.textContent = `${mp.vault}: ${dict.vaultLabels.SUP} · ${mp.recipient}: legal@orgdemo.local · ${mp.hash}: ${headHash}...`;
     } else {
       notifyPreview.className = "adaptive-card-preview";
       cardTitle.textContent = n.legalStandbyTitle;
       cardDesc.textContent = n.legalStandbyDesc;
-      cardMeta.textContent = `${mp.recipient}: legal.advisor@orgdemo.local · Least Privilege Standby`;
+      cardMeta.textContent = `${mp.recipient}: legal@orgdemo.local`;
     }
   }
 
@@ -362,7 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderRoleScopedNotification();
   }
 
-  simRunBtn.addEventListener("click", async () => {
+  async function runSimulation(preferredRole) {
     if (isBusy) return;
     isBusy = true;
     simRunBtn.disabled = true;
@@ -404,7 +422,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const caseId = generateCaseId(prefix);
       lastOutcome = { caseId, track, isCoi, isFailClosed, catKey, vaultKey, summary };
-      currentRole = isCoi ? "SUPERVISORY" : "SECRETARIAT";
+      currentRole = preferredRole || (isCoi ? "SECRETARIAT" : "SECRETARIAT");
+      if (!preferredRole) {
+        currentRole = isCoi ? "SUPERVISORY" : "SECRETARIAT";
+      }
 
       await appendAuditEvent(caseId, trackCode, vaultKey, statusCode);
       renderSimulation();
@@ -412,6 +433,35 @@ document.addEventListener("DOMContentLoaded", () => {
       isBusy = false;
       simRunBtn.disabled = false;
     }
+  }
+
+  simRunBtn.addEventListener("click", () => {
+    runSimulation();
+  });
+
+  presetNormalBtn.addEventListener("click", () => {
+    simTrack.value = "WB";
+    simCoi.value = "NO";
+    simCategory.value = "CAT2";
+    simSummary.value = t().presetSummaries.normal;
+    runSimulation("SECRETARIAT");
+  });
+
+  presetCoiBtn.addEventListener("click", () => {
+    simTrack.value = "WB";
+    simCoi.value = "YES";
+    simCategory.value = "CAT1";
+    simSummary.value = t().presetSummaries.coi;
+    // Switch directly to Admin view so colleagues immediately see the "Blocked!" contrast
+    runSimulation("SECRETARIAT");
+  });
+
+  presetMedBtn.addEventListener("click", () => {
+    simTrack.value = "MED";
+    simCoi.value = "NO";
+    simCategory.value = "CAT3";
+    simSummary.value = t().presetSummaries.med;
+    runSimulation("REPORTER");
   });
 
   langBtn.addEventListener("click", async () => {
