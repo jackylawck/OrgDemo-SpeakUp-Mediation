@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-HK" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- 🔍 Google Search Console 擁有權驗證 -->
+  <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY" />
+
+  <!-- 🔍 基礎 SEO 核心標籤 -->
+  <title>OrgDemo-SpeakUp-Mediation | 社團與機構保密舉報及調解雙軌治理參考原型</title>
+  <meta name="description" content="OrgDemo-SpeakUp-Mediation 是一個面向工會、商會、專業學會、學校及非牟利機構的零授權保密舉報與中立調解雙軌治理參考實作。基於 Google Workspace 與確定性規則引擎，示範 Fail-Closed 利益衝突隔離、理監事權限分立與 SHA-256 防篡改偵測審計鏈。" />
+  <meta name="keywords" content="OrgDemo-SpeakUp-Mediation, 保密舉報, 中立調解, 社團管治, 工會治理, Google Workspace, Apps Script, Fail-Closed COI, SHA-256 雜湊鏈, Governance-as-Code, ISO 37002, PDPO, 調解條例第620章" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://jackylawck.github.io/OrgDemo-SpeakUp-Mediation/" />
+
+  <!-- 🌐 Open Graph / LinkedIn / WhatsApp 社交預覽卡片 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jackylawck.github.io/OrgDemo-SpeakUp-Mediation/" />
+  <meta property="og:title" content="OrgDemo-SpeakUp-Mediation | 社團與機構保密舉報及調解雙軌治理參考原型" />
+  <meta property="og:description" content="零 AI 確定性規則引擎：示範 Google Drive 權限隔離、Fail-Closed 利益衝突繞過秘書處、第 620 章調解保密閘門與 SHA-256 防篡改審計鏈。" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="OrgDemo-SpeakUp-Mediation" />
+
+  <!-- 🐦 Twitter / X Cards -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OrgDemo-SpeakUp-Mediation | Organizational Whistleblowing & Mediation Reference Prototype" />
+  <meta name="twitter:description" content="Zero-license Google Workspace reference implementation for Fail-Closed COI isolation, Cap. 620 mediation separation, and SHA-256 tamper-evident audit logging." />
+
+  <!-- 📱 行動裝置主題設定 -->
+  <meta name="theme-color" content="#102a43" />
+  <meta name="application-name" content="OrgDemo-SpeakUp-Mediation" />
+
+  <!-- 🛡️ 零內聯嚴格內容安全策略 (Strict CSP — Zero 'unsafe-inline') -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' data:;
+    font-src 'self';
+    connect-src 'none';
+    manifest-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'none';
+    frame-ancestors 'none';
+  " />
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), gyroscope=(), magnetometer=(), microphone=(), camera=(), geolocation=(), payment=(), usb=()" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- 📊 結構化資料 (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OrgDemo-SpeakUp-Mediation",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Google Workspace",
+    "softwareVersion": "2.2.0",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://jackylawck.github.io/OrgDemo-SpeakUp-Mediation/",
+    "codeRepository": "https://github.com/jackylawck/OrgDemo-SpeakUp-Mediation",
+    "description": "Zero-license, deterministic Google Workspace reference implementation demonstrating dual-track whistleblowing and confidential mediation with Fail-Closed COI isolation and SHA-256 tamper-evident audit logging for unions, associations, schools, and NGOs."
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-SpeakUp-Mediation · 參考實作 v2.2</span>
+        <button id="langBtn" class="lang-btn" type="button" data-i18n="langToggle">English</button>
+      </div>
+      <h1 id="heroTitle" data-i18n="heroTitle">社團與機構保密舉報及調解雙軌治理參考原型</h1>
+      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">專為工會、商會、專業學會、學校校董會及非牟利機構設計的零授權雲端權限隔離與防篡改審計示範（Google Workspace 參考實作）</p>
+      <div class="pill-row">
+        <span class="pill" data-i18n="pills.0">控制項對齊：ISO 37002 吹哨公正性原則</span>
+        <span class="pill" data-i18n="pills.1">對齊香港 PDPO DPP4 零明文日誌控制</span>
+        <span class="pill" data-i18n="pills.2">對齊《調解條例》第 620 章保密原則</span>
+        <span class="pill" data-i18n="pills.3">SHA-256 防篡改偵測雜湊鏈</span>
+        <span class="pill" data-i18n="pills.4">零 AI 確定性規則引擎</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <section class="card">
+        <h2 data-i18n="panelIntakeTitle">1. 雙軌表單提交與 Fail-Closed 利益衝突閘門模擬</h2>
+
+        <div class="form-group">
+          <label for="simTrack" data-i18n="lblTrack">選擇前端提交通道（Google Forms）</label>
+          <select id="simTrack">
+            <option value="WB">Demo-Form-01：誠信舉報與會務違規反映（不收集電郵＝匿名）</option>
+            <option value="MED">Demo-Form-02：保密會務／職場調解預約（第 620 章閘門＋實名）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="simCoi" data-i18n="lblCoi">【利益衝突關鍵閘門】是否涉及理事會、秘書處或高層管理人員？</label>
+          <select id="simCoi">
+            <option value="NO">否 — 一般會務或職員事宜（派發至秘書處／認可調解員）</option>
+            <option value="YES">是 — 涉及理事會或秘書處高層（繞過秘書處直送監事會）</option>
+            <option value="AMBIGUOUS">⚠️ 異常／缺漏選項（測試 Fail-Closed 安全失效自動隔離）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="simCategory" data-i18n="lblCategory">事件性質／調解爭議類別</label>
+          <select id="simCategory">
+            <option value="CAT1">濫用會務名義離崗／利益衝突</option>
+            <option value="CAT2">會務採購或資助審批操守疑慮</option>
+            <option value="CAT3">委員會與會員／職員協作分歧調解</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="simSummary" data-i18n="lblSummary">事件簡述（脫敏測試，上限 200 字）</label>
+          <input id="simSummary" type="text" maxlength="200" value="反映個別幹事懷疑借出席會務會議為名處理私人事務" />
+        </div>
+
+        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">執行確定性分流引擎與 SHA-256 存證</button>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="panelRbacTitle">2. 理監事分權與 Google Drive 隔離視角</h2>
+
+        <div class="role-tabs">
+          <button id="tabReporter" class="role-tab active-reporter" type="button" data-i18n="tabs.REPORTER">舉報／申請人</button>
+          <button id="tabSec" class="role-tab" type="button" data-i18n="tabs.SECRETARIAT">秘書處／理事會</button>
+          <button id="tabSup" class="role-tab" type="button" data-i18n="tabs.SUPERVISORY">監事會主席</button>
+          <button id="tabLegal" class="role-tab" type="button" data-i18n="tabs.LEGAL">義務法律顧問</button>
+        </div>
+
+        <div id="notifyPreview" class="adaptive-card-preview">
+          <div id="cardTitle" class="card-title"></div>
+          <div id="cardDesc" class="card-desc"></div>
+          <div id="cardMeta" class="card-meta"></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thResource">受控 Google Drive 隔離庫（Vault）</th>
+              <th data-i18n="thAccess">當前切換角色之實際權限</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="resSec">📂 01_Secretariat_Vault（一般舉報）</td>
+              <td id="permSec" class="status-locked"></td>
+            </tr>
+            <tr>
+              <td data-i18n="resSup">🔒 02_Supervisory_Board_Vault（COI 高層機密）</td>
+              <td id="permSup" class="status-locked"></td>
+            </tr>
+            <tr>
+              <td data-i18n="resMed">🤝 03_Mediation_Vault（第 620 章中立調解）</td>
+              <td id="permMed" class="status-locked"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="panelAuditTitle">3. SHA-256 防篡改偵測雜湊鏈與通知狀態機模擬</h2>
+      <div class="audit-controls">
+        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 驗證雜湊鏈完整性</button>
+        <button id="tamperRowBtn" class="btn-danger" type="button"></button>
+        <span id="chainStatusBadge" class="status-ok status-badge"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="auditHeaders.caseId">案件編號（64-bit）</th>
+              <th data-i18n="auditHeaders.track">通道與觸發原因</th>
+              <th data-i18n="auditHeaders.vault">目標隔離庫</th>
+              <th data-i18n="auditHeaders.status">通知狀態機</th>
+              <th data-i18n="auditHeaders.prevHash">前序指紋</th>
+              <th data-i18n="auditHeaders.rowHash">本列指紋（SHA-256）</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div data-i18n="footerCredit">OrgDemo-SpeakUp-Mediation · 社團與機構管治開源參考實作 · 非官方認證之架構示範原型</div>
+      <div class="footer-links">
+        <a href="https://github.com/jackylawck/OrgDemo-SpeakUp-Mediation" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.repo">GitHub 儲存庫</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-SpeakUp-Mediation/blob/main/docs/COMPLIANCE_AND_REGULATORY_SCOPE.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.compliance">法規適用與非 AI 豁免說明</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-SpeakUp-Mediation/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.security">安全政策與免責邊界</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-SpeakUp-Mediation/blob/main/docs/PROOF_OF_WORK.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.pow">實測驗證報告</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
