@@ -1,0 +1,69 @@
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "2.2.0",
+  "description": "Column layout and Drive folder isolation specification for the three Google Sheets repositories in OrgDemo-SpeakUp-Mediation.",
+  "sheets": [
+    {
+      "name": "Secretariat_Cases",
+      "propertyKey": "SHEET_SECRETARIAT_ID",
+      "driveFolder": "01_Secretariat_Vault",
+      "sharingAccessRequired": "PRIVATE",
+      "authorizedRoles": ["Secretariat_Lead", "Supervisory_Board_Chair"],
+      "caseIdPrefix": "WB-SEC-",
+      "columns": [
+        { "col": "A", "header": "CaseID", "type": "string", "notes": "Prefix + 16-hex SHA-256 deterministic ID" },
+        { "col": "B", "header": "Timestamp", "type": "iso8601_utc" },
+        { "col": "C", "header": "Category", "type": "string" },
+        { "col": "D", "header": "Urgency", "type": "string" },
+        { "col": "E", "header": "Incident_Details", "type": "string" },
+        { "col": "F", "header": "Evidence_Note", "type": "string" },
+        { "col": "G", "header": "Optional_Contact", "type": "string", "default": "Anonymous" },
+        { "col": "H", "header": "Status", "type": "string", "notes": "Notification state machine column" },
+        { "col": "I", "header": "Audit_Hash_SHA256", "type": "hex_sha256", "notes": "Tamper-evident digest of [CaseID|Timestamp|Category|Details]" }
+      ]
+    },
+    {
+      "name": "Supervisory_Board_Only_Cases",
+      "propertyKey": "SHEET_SUPERVISORY_ID",
+      "driveFolder": "02_Supervisory_Board_Vault",
+      "sharingAccessRequired": "PRIVATE",
+      "authorizedRoles": ["Supervisory_Board_Chair", "Honorary_Legal_Advisor"],
+      "secretariatBlocked": true,
+      "caseIdPrefixes": ["WB-SUP-", "MED-SUP-"],
+      "columns": [
+        { "col": "A", "header": "CaseID", "type": "string" },
+        { "col": "B", "header": "Timestamp", "type": "iso8601_utc" },
+        { "col": "C", "header": "Category", "type": "string" },
+        { "col": "D", "header": "Urgency", "type": "string", "notes": "Stores Urgency (Track A) or Cross-Track Escalation Reason (Track B)" },
+        { "col": "E", "header": "Incident_Details", "type": "string" },
+        { "col": "F", "header": "Evidence_Note", "type": "string", "notes": "Stores Evidence Note (Track A) or Cap. 620 Ack & Slot (Track B)" },
+        { "col": "G", "header": "Optional_Contact", "type": "string", "notes": "Optional Contact (Track A) or Applicant Email (Track B)" },
+        { "col": "H", "header": "Status", "type": "string" },
+        { "col": "I", "header": "Audit_Hash_SHA256", "type": "hex_sha256" }
+      ]
+    },
+    {
+      "name": "Mediation_Cases",
+      "propertyKey": "SHEET_MEDIATION_ID",
+      "driveFolder": "03_Mediation_Vault",
+      "sharingAccessRequired": "PRIVATE",
+      "authorizedRoles": ["Accredited_Mediator", "Secretariat_Lead", "Supervisory_Board_Chair"],
+      "excludedFromMembershipFile": true,
+      "caseIdPrefix": "MED-",
+      "columns": [
+        { "col": "A", "header": "CaseID", "type": "string" },
+        { "col": "B", "header": "Timestamp", "type": "iso8601_utc" },
+        { "col": "C", "header": "Applicant_Email", "type": "email" },
+        { "col": "D", "header": "Cap620_Ack", "type": "string" },
+        { "col": "E", "header": "Dispute_Category", "type": "string" },
+        { "col": "F", "header": "Summary", "type": "string" },
+        { "col": "G", "header": "Preferred_Slot", "type": "string" },
+        { "col": "H", "header": "Status", "type": "string" },
+        { "col": "I", "header": "Audit_Hash_SHA256", "type": "hex_sha256" }
+      ]
+    }
+  ]
+}
+
+```
